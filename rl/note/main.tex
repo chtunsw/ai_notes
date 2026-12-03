@@ -3134,6 +3134,8 @@ $$
 Because the baseline could be uniformly zero, this update is a strict generalization of REINFORCE. In general, the baseline leaves the expected value of the update unchanged, but it can have a large effect on its variance. 
 For MDPs the baseline should vary with state. In some states all actions have high values and we need a high baseline to differentiate the higher valued actions from the less highly valued ones; in other states all actions will have low values and a low baseline is appropriate.
 
+In general, the idea of a baseline function is to establish "expected score" for current state so that only actions that perform better than average are rewarded, and actions that perform worse than average are penalized.
+
 One natural choice for the baseline is an estimate of the state value, $\hat { v } ( S _ { t } \mathbf { , } \mathbf { w } )$ , where $\mathbf { w } \in \mathbb { R } ^ { m }$ is a weight vector learned. 
 Because REINFORCE is a Monte Carlo method for learning the policy parameter, $\pmb{ \theta }$, it seems natural to also use a Monte Carlo method to learn the state-value weights, $\mathbf { w }$. A complete pseudocode algorithm for REINFORCE with baseline 
 using such a learned state-value function as the baseline is given below.
