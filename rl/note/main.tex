@@ -3291,30 +3291,6 @@ Loop forever (for each episode):
 
 \hspace{1cm} $S \leftarrow S ^ { \prime }$
 
-\section{Policy Gradient}
-
-\textbf{On-policy vs Off-policy learning}:
-
-The key difference lies in how these methods approach learning:
-
-\begin{itemize}
-    \item On-policy:
-    \begin{itemize}
-        \item Training data is only generated from the exact same policy. e.g. Policy Gradient
-        \item Learn from your own current strategy (even if it's not the best one yet).
-    \end{itemize}
-    \item Off-policy:
-    \begin{itemize}
-        \item Training data can originate from other sources that are not from the exact same policy. e.g. Q-learning, with greedy policy \(\epsilon\) in training, without \(\epsilon\) in prediction
-        \item Learn from a different strategy (potentially better or more informed) than what you're currently using.
-    \end{itemize}
-    \item The primary distinction lies in how they approach exploration and exploitation, which affects their convergence properties and practical performance in different types of environments.
-\end{itemize}
-
-\textbf{Policy Gradient Algorithms}:
-
-TBD: https://lilianweng.github.io/posts/2018-04-08-policy-gradient/
-
 \printindex
 
 \end{document}
