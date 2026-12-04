@@ -3140,6 +3140,27 @@ One natural choice for the baseline is an estimate of the state value, $\hat { v
 Because REINFORCE is a Monte Carlo method for learning the policy parameter, $\pmb{ \theta }$, it seems natural to also use a Monte Carlo method to learn the state-value weights, $\mathbf { w }$. A complete pseudocode algorithm for REINFORCE with baseline 
 using such a learned state-value function as the baseline is given below.
 
+To learn the state-value weights $\mathbf{w}$, we assume an objective $J(\mathbf{w})$. Then minimize the squared error objective:
+
+\[J(\mathbf{w}) = \frac{1}{2} (v_{\pi_{\pmb{\theta}}}(S_t) - \hat{v}(S_t, \mathbf{w}))^2\]
+
+\[\nabla J(\mathbf{w}) = (v_{\pi_{\pmb{\theta}}}(S_t) - \hat{v}(S_t, \mathbf{w})) (- \nabla \hat{v}(S_t, \mathbf{w}))\]
+
+Apply Gradient Descent:
+
+$$
+\begin{aligned}
+\mathbf{w} 
+& \leftarrow \mathbf{w} - \alpha ^ { \mathbf { w } } \nabla J(\mathbf{w}) \\
+& = \mathbf{w} - \alpha ^ { \mathbf { w } } (v_{\pi_{\pmb{\theta}}}(S_t) - \hat{v}(S_t, \mathbf{w})) (- \nabla \hat{v}(S_t, \mathbf{w})) \\
+& = \mathbf{w} + \alpha ^ { \mathbf { w } } (v_{\pi_{\pmb{\theta}}}(S_t) - \hat{v}(S_t, \mathbf{w})) \nabla \hat{v}(S_t, \mathbf{w})
+\end{aligned}
+$$
+
+Replacing $v_{\pi_{\pmb{\theta}}}(S_t)$ with the observed return $G_t$:
+
+$$\mathbf{w} \leftarrow \mathbf{w} + \alpha ^ { \mathbf { w } } (G_t - \hat{v}(S_t, \mathbf{w})) \nabla \hat{v}(S_t, \mathbf{w})$$
+
 \textbf{REINFORCE with Baseline (episodic), for estimating $\pi_{\pmb{\theta}} \approx \pi_*$}
 
 Input: a differentiable policy parameterization $\pi ( a | s , \pmb { \theta } )$
