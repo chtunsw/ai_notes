@@ -3291,6 +3291,105 @@ Loop forever (for each episode):
 
 \hspace{1cm} $S \leftarrow S ^ { \prime }$
 
+\subsection{Proximal Policy Optimization}
+
+PPO is motivated by the question: how can we take the biggest possible improvement step on a policy using the data we currently have, without stepping so far that we accidentally cause performance collapse? 
+PPO is a family of first-order methods that use a few other tricks to keep new policies close to old. There are two primary variants of PPO: PPO-Penalty and PPO-Clip.
+
+PPO-Penalty: approximately solves a KL-constrained update like TRPO, but penalizes the KL-divergence in the objective function instead of making it a hard constraint, and automatically adjusts the penalty coefficient over the course of training so that it's scaled appropriately.
+
+PPO-Clip: doesn't have a KL-divergence term in the objective and doesn't have a constraint at all. Instead relies on specialized clipping in the objective function to remove incentives for the new policy to get far from the old policy. We will focus on this variant since it's used more often.
+
+\subsubsection{PPO-Clip}
+
+PPO-clip updates policies via:
+
+$$
+\pmb{\theta}_{k+1} = \arg \max_{\pmb{\theta}} \underset{s,a \sim \pi_{\pmb{\theta}_k}}{{\mathrm E}}\left[L(s,a,\pmb{\theta}_k, \pmb{\theta})\right]
+$$
+
+typically taking multiple steps of (usually minibatch) SGD to maximize the objective function $L$. Here $L$ is given by:
+
+$$
+L(s,a,\pmb{\theta}_k,\pmb{\theta}) = \min\left(
+\frac{\pi_{\pmb{\theta}}(a|s)}{\pi_{\pmb{\theta}_k}(a|s)}  A_{\pi_{\pmb{\theta}_k}}(s,a), \;\;
+\text{clip}\left(\frac{\pi_{\pmb{\theta}}(a|s)}{\pi_{\pmb{\theta}_k}(a|s)}, 1 - \epsilon, 1+\epsilon \right) A_{\pi_{\pmb{\theta}_k}}(s,a)
+\right)
+$$
+
+in which $\epsilon$ is a (small) hyperparameter which roughly says how far away the new policy is allowed to go from the old.
+
+$A_{\pi}(s,a)$: Advantage function, measures how much better action \(a\) was compared to the average action in state \(s\). (Positive = good action; Negative = bad action).
+
+$$
+A_{\pi }(s,a)=q_{\pi }(s,a)-v_{\pi }(s)
+$$
+
+$\operatorname{clip}$: Clip function, prevents the probability ratio from moving outside the range \([1-\epsilon, 1+\epsilon]\) (where \(\epsilon \) is a small hyperparameter, typically \(0.2\)). 
+This acts as a "safety leash", stopping the new policy \(\pmb{\theta} \) from changing too drastically in a single update.
+ 
+$$
+\text{clip}(r,1-\epsilon ,1+\epsilon ) = 
+\begin{cases}
+(1-\epsilon ) & , \text{if\ }r<1-\epsilon \\ 
+r & , \text{if\ }1-\epsilon \le r\le 1+\epsilon \\ 
+(1+\epsilon ) & , \text{if\ }r>1+\epsilon
+\end{cases}
+$$
+
+Here is a simplified version of this objective which is equivalent to the original:
+
+$$
+L(s,a,\pmb{\theta}_k,\pmb{\theta}) = \min\left(
+\frac{\pi_{\pmb{\theta}}(a|s)}{\pi_{\pmb{\theta}_k}(a|s)}  A_{\pi_{\pmb{\theta}_k}}(s,a), \;\;
+g(\epsilon, A_{\pi_{\pmb{\theta}_k}}(s,a))
+\right)
+$$
+
+where
+
+$$
+g(\epsilon, A) = 
+\begin{cases}
+(1 + \epsilon) A & , A \geq 0 \\
+(1 - \epsilon) A & , A < 0
+\end{cases}
+$$
+
+The \(\arg \max_{\pmb{\theta}}\) in the equation is solved numerically using iterative Minibatch Stochastic Gradient Ascent (typically with the Adam optimizer).
+
+The convergence of PPO is still an active area of research (as of 2026), but it has been shown to be effective in practice across a wide range of reinforcement learning tasks.
+
+\textbf{Algorithm: Proximal Policy Optimization (PPO-Clip)}
+
+Input: initial policy parameters $\pmb{\theta}_0$, initial value function parameters $\pmb{\phi}_0$
+
+\textbf{for} $k = 0, 1, 2, \dots$ \textbf{do}
+
+\hspace*{1.5em} Collect set of trajectories $\mathcal{D}_k = \{\tau_i\}$ by running policy $\pi_k = \pi(\pmb{\theta}_k)$ in the environment.
+
+\hspace*{1.5em} Compute rewards-to-go $\hat{R}_t$.
+
+\hspace*{1.5em} Compute advantage estimates, $\hat{A}_t$ (using any method of advantage estimation) based on the current value function $v_{\pmb{\phi}_k}$.
+
+\hspace*{1.5em} Update the policy by maximizing the PPO-Clip objective:
+
+\[
+\pmb{\theta}_{k+1} = \arg \max_{\pmb{\theta}} \frac{1}{|\mathcal{D}_k| T} \sum_{\tau \in \mathcal{D}_k} \sum_{t=0}^T \min \left( \frac{\pi_{\pmb{\theta}}(a_t | s_t)}{\pi_{\pmb{\theta}_k}(a_t | s_t)} A_{\pi_{\pmb{\theta}_k}}(s_t, a_t), \;\; g(\epsilon, A_{\pi_{\pmb{\theta}_k}}(s_t, a_t)) \right)
+\]
+
+\hspace*{1.5em} typically via stochastic gradient ascent with Adam.
+
+\hspace*{1.5em} Fit value function by regression on mean-squared error:
+
+\[
+\pmb{\phi}_{k+1} = \arg \min_{\pmb{\phi}} \frac{1}{|\mathcal{D}_k| T} \sum_{\tau \in \mathcal{D}_k} \sum_{t=0}^T \left( v_{\pmb{\phi}}(s_t) - \hat{R}_t \right)^2
+\]
+
+\hspace*{1.5em} typically via some gradient descent algorithm.
+
+\textbf{end for}
+
 \printindex
 
 \end{document}
