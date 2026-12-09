@@ -1,0 +1,17 @@
+## Proof of the Policy Gradient Theorem (episodic case)
+
+With just elementary calculus and re-arranging of terms, we can prove the policy gradient theorem from first principles. To keep the notation simple, we leave it implicit in all cases that $\pi$ is a function of $\theta ,$ and all gradients are also implicitly with respect to $\theta .$ First note that the gradient of the state-value function can be written in terms of the action-value function as
+
+$$
+\begin{aligned} { \nabla v _ { \pi } ( s ) } & { { } = \nabla \left[ \sum _ { a } \pi ( a | s ) q _ { \pi } ( s , a ) \right] , \quad \operatorname { f o r ~ a l l } s \in \mathfrak { K } \quad ( \operatorname { E x e r c i s e ~ 3 . 1 8 } ) } \\ { } & { { } = \sum _ { a } \left[ \nabla \pi ( a | s ) q _ { \pi } ( s , a ) + \pi ( a | s ) \nabla q _ { \pi } ( s , a ) \right] \quad ( \operatorname { p r o d u c t ~ r u l e ~ o f ~ c a l c u l u s } ) } \\ { } & { { } = \sum _ { a } \left[ \nabla \pi ( a | s ) q _ { \pi } ( s , a ) + \pi ( a | s ) \nabla \sum _ { s ^ { \prime } , r } ( p ( s ^ { \prime } , r \thinspace \vert \thinspace s , a ) \big ( r + v _ { \pi } ( s ^ { \prime } ) \big ) \right] } \\ { } & { { } \quad \quad ( \operatorname { E x e r c i s e ~ 3 . 1 9 ~ a n d ~ E q u a t i o n ~ 3 . 2 } ) } \\ { } & { { } = \sum _ { a } \left[ \nabla \pi ( a | s ) q _ { \pi } ( s , a ) + \pi ( a | s ) \sum _ { s ^ { \prime } } p ( s ^ { \prime } \thinspace \vert \thinspace s , a ) \nabla v _ { \pi } ( s ^ { \prime } ) \right] \quad ( \operatorname { E q . ~ 3 . 4 } ) } \\ { } & { { } = \sum _ { a } \left[ \nabla \pi ( a | s ) q _ { \pi } ( s , a ) + \pi ( a | s ) \sum _ { s ^ { \prime } } p ( s ^ { \prime } \thinspace \vert \thinspace s , a ) \right. \quad ( \operatorname { u n r o l l i n g } ) } \\ { } & { { } \quad \quad \left. \sum _ { a ^ { \prime } } \left[ \nabla \pi ( a ^ { \prime } \vert s ^ { \prime } ) q _ { \pi } ( s ^ { \prime } , a ^ { \prime } ) + \pi ( a ^ { \prime } \vert s ^ { \prime } ) \sum _ { s ^ { \prime \prime } } p ( s ^ { \prime \prime } \thinspace \vert s ^ { \prime } , a ^ { \prime } ) \nabla v _ { \pi } ( s ^ { \prime \prime } ) \right] \right] } \\ { } & { { } = \sum _ { x \in \mathfrak { K } } \sum _ { k = 0 } ^ { \infty } \operatorname { P r } ( s \mathop { \to } x , k , \pi ) \sum _ { a } \nabla \pi ( a | x ) q _ { \pi } ( x , a ) , } \\ \end{aligned}
+$$
+
+after repeated unrolling, where $\operatorname* { P r } ( s   \rightarrow   x , k , \pi )$ is the probability of transitioning from state s to state x in k steps under policy ⇡. It is then immediate that
+
+$$
+\begin{aligned} { \nabla J ( \mathbf { \theta } ) } & { { } = \nabla v _ { \pi } ( s _ { 0 } ) } \\ { } & { { } = \sum _ { s } \left( \sum _ { k = 0 } ^ { \infty } \operatorname* { P r } ( s _ { 0 } { \to } s , k , \pi ) \right) \sum _ { a } \nabla \pi ( a | s ) q _ { \pi } ( s , a ) } \\ { } & { { } = \sum _ { s } \eta ( s ) \sum _ { a } \nabla \pi ( a | s ) q _ { \pi } ( s , a ) } \\ { } & { { } = \sum _ { s ^ { \prime } } \eta ( s ^ { \prime } ) \sum _ { s } \frac { \eta ( s ) } { \sum _ { s ^ { \prime } } \eta ( s ^ { \prime } ) } \sum _ { a } \nabla \pi ( a | s ) q _ { \pi } ( s , a ) } \\ { } & { { } = \sum _ { s ^ { \prime } } \eta ( s ^ { \prime } ) \sum _ { s } \mu ( s ) \sum _ { a } \nabla \pi ( a | s ) q _ { \pi } ( s , a ) } \\ { } & { { } \propto \sum _ { s } \mu ( s ) \sum _ { a } \nabla \pi ( a | s ) q _ { \pi } ( s , a ) } \\ \end{aligned}\tag{box page 199}
+$$
+
+(Eq. 9.3)
+
+(Q.E.D.)

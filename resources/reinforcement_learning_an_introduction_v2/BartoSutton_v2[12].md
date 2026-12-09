@@ -1,0 +1,20 @@
+- 16 Applications and Case Studies 421
+- 16.1 TD-Gammon 421
+- 16.2 Samuel’s Checkers Player 426
+- 16.3 Watson’s Daily-Double Wagerin 429
+- 16.4 Optimizing Memory Control 432
+- 16.5 Human-level Video Game Play 436
+- 16.6 Mastering the Game of Go 441
+- 16.6.1 AlphaGo 444
+- 16.6.2 AlphaGo Zero 447
+- 16.7 Personalized Web Servic 450
+- 16.8 Thermal Soaring 453
+- 17 Frontiers 459
+- 17.1 General Value Functions and Auxiliary Tasks 459
+- 17.2 Temporal Abstraction via Options 461
+- 17.3 Observations and State 464
+- 17.4 Designing Reward Signals 469
+- 17.5 Remaining Issues . 472
+- 17.6 The Future of Artificial Intelligence 475
+- References 481
+- Index 519

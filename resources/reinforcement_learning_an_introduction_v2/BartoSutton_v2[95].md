@@ -1,0 +1,15 @@
+## Chapter 4
+
+## Dynamic Programming
+
+The term dynamic programming (DP) refers to a collection of algorithms that can be used to compute optimal policies given a perfect model of the environment as a Markov decision process (MDP). Classical DP algorithms are of limited utility in reinforcement learning both because of their assumption of a perfect model and because of their great computational expense, but they are still important theoretically. DP provides an essential foundation for the understanding of the methods presented in the rest of this book. In fact, all of these methods can be viewed as attempts to achieve much the same e↵ect as DP, only with less computation and without assuming a perfect model of the environment.
+
+We usually assume that the environment is a finite MDP. That is, we assume that its state, action, and reward sets, S, A, and R, are finite, and that its dynamics are given by a set of probabilities $p ( s ^ { \prime } , r   |   s , a )$ , for all $s \in \mathfrak { G } ,   a \in \mathcal { A } ( s ) ,   r \in \mathcal { R }$ , and $s ^ { \prime } \in \mathcal { S } ^ { + } ( \mathcal { S } ^ { + }$ is S plus a terminal state if the problem is episodic). Although DP ideas can be applied to problems with continuous state and action spaces, exact solutions are possible only in special cases. A common way of obtaining approximate solutions for tasks with continuous states and actions is to quantize the state and action spaces and then apply finite-state DP methods. The methods we explore in Chapter 9 are applicable to continuous problems and are a significant extension of that approach.
+
+The key idea of DP, and of reinforcement learning generally, is the use of value functions to organize and structure the search for good policies. In this chapter we show how DP can be used to compute the value functions defined in Chapter 3. As discussed there, we can easily obtain optimal policies once we have found the optimal value functions, v⇤ or $q _ { * }$ , which satisfy the Bellman optimality equations:
+
+$$
+\begin{aligned} { v _ { * } ( s ) } & { { } = \operatorname* { m a x } _ { a } \mathbb { E } [ R _ { t + 1 } + \gamma v _ { * } ( S _ { t + 1 } ) \mid S _ { t } { = } s , A _ { t } { = } a ] } \\ { } & { { } = \operatorname* { m a x } _ { a } \sum _ { s ^ { \prime } , r } p ( s ^ { \prime } , r \thinspace \vert \thinspace s , a ) \Big [ r + \gamma v _ { * } ( s ^ { \prime } ) \Big ] , { ~ } { \operatorname { o r } } } \\ { q _ { * } ( s , a ) } & { { } = \mathbb { E } \Big [ R _ { t + 1 } + \gamma \operatorname* { m a x } _ { a ^ { \prime } } q _ { * } ( S _ { t + 1 } , a ^ { \prime } ) \Big \vert S _ { t } { = } s , A _ { t } { = } a \Big ] } \\ { } & { { } = \sum _ { s ^ { \prime } , r } p ( s ^ { \prime } , r \thinspace \vert \thinspace s , a ) \Big [ r + \gamma \operatorname* { m a x } _ { a ^ { \prime } } q _ { * } ( s ^ { \prime } , a ^ { \prime } ) \Big ] , } \\ \end{aligned}\tag{4.1}
+$$
+
+(4.2)

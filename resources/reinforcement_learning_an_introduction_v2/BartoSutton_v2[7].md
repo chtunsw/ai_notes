@@ -1,0 +1,25 @@
+## Contents
+
+- Preface to the Second Edition xiii
+- Preface to the First Edition xvii
+- Summary of Notation xix
+- 1 Introduction 1
+- 1.1 Reinforcement Learning 1
+- 1.2 Examples 4
+- 1.3 Elements of Reinforcement Learning 6
+- 1.4 Limitations and Scope 7
+- 1.5 An Extended Example: Tic-Tac-Toe 8
+- 1.6 Summary 13
+- 1.7 Early History of Reinforcement Learning 13
+- I Tabular Solution Methods 2 3
+- 2 Multi-armed Bandits 25
+- 2.1 A k-armed Bandit Problem 25
+- 2.2 Action-value Methods 27
+- 2.3 The 10-armed Testbed 28
+- 2.4 Incremental Implementation 30
+- 2.5 Tracking a Nonstationary Problem 32
+- 2.6 Optimistic Initial Values 34
+- 2.7 Upper-Confidence-Bound Action Selection 35
+- 2.8 Gradient Bandit Algorithms 37
+- 2.9 Associative Search (Contextual Bandits) 41
+- 2.10 Summary 42

@@ -1,0 +1,15 @@
+Thus it remains only to show that $\begin{array} { r } { \frac { \partial \pi _ { t } ( x ) } { \partial H _ { t } ( a ) } = \pi _ { t } ( x ) \big ( \mathbb { 1 } _ { a = x } - \pi _ { t } ( a ) \big ) } \end{array}$ , as we assumed. Recall the standard quotient rule for derivatives:
+
+$$
+\frac { \partial } { \partial x } \left[ \frac { f ( x ) } { g ( x ) } \right] = \frac { \frac { \partial f ( x ) } { \partial x } g ( x ) - f ( x ) \frac { \partial g ( x ) } { \partial x } } { g ( x ) ^ { 2 } } .
+$$
+
+Using this, we can write
+
+$$
+\begin{aligned} { \frac { \partial \pi _ { t } ( x ) } { \partial H _ { t } ( a ) } } & { { } = \frac { \partial } { \partial H _ { t } ( a ) } \pi _ { t } ( x ) } \\ { } & { { } = \frac { \partial } { \partial H _ { t } ( a ) } \left[ \frac { e ^ { H _ { t } ( x ) } } { \sum _ { y = 1 } ^ { k } e ^ { H _ { t } ( y ) } } \right] } \\ { } & { { } = \frac { \frac { \partial e ^ { H _ { t } ( x ) } } { \partial H _ { t } ( a ) } \sum _ { y = 1 } ^ { k } e ^ { H _ { t } ( y ) } - e ^ { H _ { t } ( x ) } \frac { \partial \sum _ { y = 1 } ^ { k } e ^ { H _ { t } ( y ) } } { \partial H _ { t } ( a ) } } { \left( \sum _ { y = 1 } ^ { k } e ^ { H _ { t } ( y ) } \right) ^ { 2 } } } & { { ( \operatorname { b y ~ t h e ~ q u o t i e n t ~ r u l e } ) } } \\ { } & { { } = \frac { \mathbb { 1 } _ { a = x } e ^ { H _ { t } ( x ) } \sum _ { y = 1 } ^ { k } e ^ { H _ { t } ( y ) } - e ^ { H _ { t } ( x ) } e ^ { H _ { t } ( a ) } } { \left( \sum _ { y = 1 } ^ { k } e ^ { H _ { t } ( y ) } \right) ^ { 2 } } } & { { ( \operatorname { b e c a u s e ~ } } \frac { \partial e ^ { x } } { \partial x } = e ^ { x } { ) } } \\ { } & { { } = \frac { \mathbb { 1 } _ { a = x } e ^ { H _ { t } ( x ) } } { \sum _ { y = 1 } ^ { k } e ^ { H _ { t } ( y ) } } - \frac { e ^ { H _ { t } ( x ) } e ^ { H _ { t } ( a ) } } { \left( \sum _ { y = 1 } ^ { k } e ^ { H _ { t } ( y ) } \right) ^ { 2 } } } \\ { } & { { } = \mathbb { 1 } _ { a = x } \pi _ { t } ( x ) - \pi _ { t } ( x ) \pi _ { t } ( a ) } & { { \operatorname { Q . E . D . } } } \\ { } & { { } = \pi _ { t } ( x ) \big ( \mathbb { 1 } _ { a = x } - \pi _ { t } ( a ) \big ) . } & { { \operatorname { Q . E . D . } } } \\ \end{aligned}
+$$
+
+We have just shown that the expected update of the gradient bandit algorithm is equal to the gradient of expected reward, and thus that the algorithm is an instance of stochastic gradient ascent. This assures us that the algorithm has robust convergence properties.
+
+Note that we did not require any properties of the reward baseline other than that it does not depend on the selected action. For example, we could have set it to zero, or to 1000, and the algorithm would still be an instance of stochastic gradient ascent. The choice of the baseline does not a↵ect the expected update of the algorithm, but it does a↵ect the variance of the update and thus the rate of convergence (as shown, e.g., in Figure 2.5). Choosing it as the average of the rewards may not be the very best, but it is simple and works well in practice.

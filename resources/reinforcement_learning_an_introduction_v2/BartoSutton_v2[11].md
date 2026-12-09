@@ -1,0 +1,36 @@
+- 13 Policy Gradient Methods 321
+- 13.1 Policy Approximation and its Advantages 322
+- 13.2 The Policy Gradient Theorem . 324
+- 13.3 REINFORCE: Monte Carlo Policy Gradient 326
+- 13.4 REINFORCE with Baseline 329
+- 13.5 Actor–Critic Methods 331
+- 13.6 Policy Gradient for Continuing Problems 333
+- 13.7 Policy Parameterization for Continuous Actions 335
+- 13.8 Summary 337
+- III Looking Deeper 339
+- 14 Psychology 341
+- 14.1 Prediction and Control 342
+- 14.2 Classical Conditioning 343
+- 14.2.1 Blocking and Higher-order Conditioning 345
+- 14.2.2 The Rescorla–Wagner Model 346
+- 14.2.3 The TD Model 349
+- 14.2.4 TD Model Simulations 350
+- 14.3 Instrumental Conditioning 357
+- 14.4 Delayed Reinforcement 361
+- 14.5 Cognitive Maps 363
+- 14.6 Habitual and Goal-directed Behavior 364
+- 14.7 Summary 368
+- 15 Neuroscience 377
+- 15.1 Neuroscience Basics 378
+- 15.2 Reward Signals, Reinforcement Signals, Values, and Prediction Errors . 380
+- 15.3 The Reward Prediction Error Hypothesis 381
+- 15.4 Dopamine 383
+- 15.5 Experimental Support for the Reward Prediction Error Hypothesis 387
+- 15.6 TD Error/Dopamine Correspondence 390
+- 15.7 Neural Actor–Critic 395
+- 15.8 Actor and Critic Learning Rules 398
+- 15.9 Hedonistic Neurons . 402
+- 15.10 Collective Reinforcement Learning 404
+- 15.11 Model-based Methods in the Brain 407
+- 15.12 Addiction . 409
+- 15.13 Summary 410

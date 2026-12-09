@@ -1,0 +1,15 @@
+3.1 Our characterization of the dynamics of an MDP in terms of $p ( s ^ { \prime } , r   |   s , a )$ i s slightly unusual. It is more common in the MDP literature to describe the dynamics in terms of the state transition probabilities $p ( s ^ { \prime } | s , a )$ and expected next rewards $r ( s , a )$ . In reinforcement learning, however, we more often have to refer to individual actual or sample rewards (rather than just their expected values). Our notation also makes it plainer that $S _ { t }$ and $R _ { t }$ are in general jointly determined, and thus must have the same time index. In teaching reinforcement learning, we have found our notation to be more straightforward conceptually and easier to understand.
+
+For a good intuitive discussion of the system-theoretic concept of state, see Minsky (1967).
+
+The bioreactor example is based on the work of Ungar (1990) and Miller and Williams (1992). The recycling robot example was inspired by the can-collecting robot built by Jonathan Connell (1989). Kober and Peters (2012) present a collection of robotics applications of reinforcement learning.
+
+3.2 The reward hypothesis was suggested by Michael Littman (personal communication).
+
+3.3–4 The terminology of episodic and continuing tasks is di↵erent from that usually used in the MDP literature. In that literature it is common to distinguish three types of tasks: (1) finite-horizon tasks, in which interaction terminates after a particular fixed number of time steps; (2) indefinite-horizon tasks, in which interaction can last arbitrarily long but must eventually terminate; and (3) infinite-horizon tasks, in which interaction does not terminate. Our episodic and continuing tasks are similar to indefinite-horizon and infinite-horizon tasks, respectively, but we prefer to emphasize the di↵erence in the nature of the interaction. This di↵erence seems more fundamental than the di↵erence in the objective functions emphasized by the usual terms. Often episodic tasks use an indefinite-horizon objective function and continuing tasks an infinite-horizon objective function, but we see this as a common coincidence rather than a fundamental di↵erence.
+
+The pole-balancing example is from Michie and Chambers (1968) and Barto, Sutton, and Anderson (1983).
+
+3.5–6 Assigning value on the basis of what is good or bad in the long run has ancient roots. In control theory, mapping states to numerical values representing the long-term consequences of control decisions is a key part of optimal control theory, which was developed in the 1950s by extending nineteenth century state-function theories of classical mechanics (see, e.g., Schultz and Melsa, 1967). In describing how a computer could be programmed to play chess, Shannon (1950) suggested using an evaluation function that took into account the long-term advantages and disadvantages of chess positions.
+
+Watkins’s (1989) Q-learning algorithm for estimating $q _ { * }$ (Chapter 6) made actionvalue functions an important part of reinforcement learning, and consequently

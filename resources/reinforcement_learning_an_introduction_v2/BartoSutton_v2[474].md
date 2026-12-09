@@ -1,0 +1,17 @@
+returns have high variance.
+
+Data sets from the banking industry were used for training and testing these algorithms. The data sets consisted of many complete trajectories of customer interaction with a bank’s website that showed each customer one out of a collection of possible o↵ers. If a customer clicked, the reward was 1, and otherwise it was 0. One data set contained approximately 200,000 interactions from a month of a bank’s campaign that randomly o↵ered one of 7 o↵ers. The other data set from another bank’s campaign contained 4,000,000 interactions involving 12 possible o↵ers. All interactions included customer features such as the time since the customer’s last visit to the website, the number of their visits so far, the last time the customer clicked, geographic location, one of a collection of interests, and features giving demographic information.
+
+Greedy optimization was based on a mapping estimating the probability of a click as a function of user features. The mapping was learned via supervised learning from one of the data sets by means of a random forest (RF) algorithm (Breiman, 2001). RF algorithms have been widely used for large-scale applications in industry because they are e↵ective predictive tools that tend not to overfit and are relatively insensitive to outliers and noise. Theocharous et al. then used the mapping to define an "-greedy policy that selected with probability 1-" the o↵er predicted by the RF algorithm to have the highest probability of producing a click, and otherwise selected from the other o↵ers uniformly at random.
+
+LTV optimization used a batch-mode reinforcement learning algorithm called fitted Q iteration (FQI). It is a variant of fitted value iteration (Gordon, 1999) adapted to Q-learning. Batch mode means that the entire data set for learning is available from the start, as opposed to the online mode of the algorithms we focus on in this book in which data are acquired sequentially while the learning algorithm executes. Batch-mode reinforcement learning algorithms are sometimes necessary when online learning is not practical, and they can use any batch-mode supervised learning regression algorithm, including algorithms known to scale well to high-dimensional spaces. The convergence of FQI depends on properties of the function approximation algorithm (Gordon, 1999). For their application to LTV optimization, Theocharous et al. used the same RF algorithm they used for the greedy optimization approach. Because in this case FQI convergence is not monotonic, Theocharous et al. kept track of the best FQI policy by o↵-policy evaluation using a validation training set. The final policy for testing the LTV approach was the "-greedy policy based on the best policy produced by FQI with the initial action-value function set to the mapping produced by the RF for the greedy optimization approach.
+
+To measure the performance of the policies produced by the greedy and LTV approaches, Theocharous et al. used the CTR metric and a metric they called the LTV metric. These metrics are similar, except that the LTV metric critically distinguishes between individual website visitors:
+
+$$
+\mathrm { C T R } = { \frac { \mathrm { T o t a l } \not \equiv \mathrm { o f } \mathrm { C l i c k s } } { \mathrm { T o t a l } \not \equiv \mathrm { o f } \mathrm { V i s i t s } } } ,
+$$
+
+$$
+\mathrm { L T V } = { \frac { \mathrm { T o t a l } \not \equiv \mathrm { o f ~ C l i c k s } } { \mathrm { T o t a l } \not \equiv \mathrm { o f ~ V i s i t o r s } } } .
+$$

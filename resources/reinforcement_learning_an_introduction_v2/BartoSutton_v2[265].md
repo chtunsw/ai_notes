@@ -1,0 +1,11 @@
+Chapter 10
+
+# On-policy Control with Approximation
+
+In this chapter we return to the control problem, now with parametric approximation of the action-value function $\hat { q } ( s , a , \mathbf { w } ) \approx q _ { * } ( s , a )$ , where $\mathbf { w } \in \mathbb { R } ^ { d }$ is a finite-dimensional weight vector. We continue to restrict attention to the on-policy case, leaving o↵-policy methods to Chapter 11. The present chapter features the semi-gradient Sarsa algorithm, the natural extension of semi-gradient TD(0) (last chapter) to action values and to on-policy control. In the episodic case, the extension is straightforward, but in the continuing case we have to take a few steps backward and re-examine how we have used discounting to define an optimal policy. Surprisingly, once we have genuine function approximation we have to give up discounting and switch to a new “average-reward” formulation of the control problem, with new “di↵erential” value functions.
+
+Starting first in the episodic case, we extend the function approximation ideas presented in the last chapter from state values to action values. Then we extend them to control following the general pattern of on-policy GPI, using "-greedy for action selection. We show results for n-step linear Sarsa on the Mountain Car problem. Then we turn to the continuing case and repeat the development of these ideas for the average-reward case with di↵erential values.
+
+## 10.1 Episodic Semi-gradient Control
+
+The extension of the semi-gradient prediction methods of Chapter 9 to action values is straightforward. In this case it is the approximate action-value function, $\hat { q } \approx q _ { \pi }$ , that is represented as a parameterized functional form with weight vector w. Whereas before we considered random training examples of the form $S _ { t } \mapsto U _ { t }$ , now we consider examples of the form $S _ { t } , A _ { t } \mapsto U _ { t }$ . The update target $U _ { t }$ can be any approximation of $q _ { \pi } ( S _ { t } , A _ { t } )$ including the usual backed-up values such as the full Monte Carlo return $( G _ { t } )$ or any of the n-step Sarsa returns (7.4). The general gradient-descent update for action-value

@@ -1,0 +1,19 @@
+transition from s to $s ^ { \prime }$ under policy ⇡, P is the $| \mathfrak { S } | \times | \mathfrak { S } |$ matrix of these probabilities, D is the $| \mathfrak { S } | \times | \mathfrak { S } |$ diagonal matrix with the $\mu ( s )$ on its diagonal, and X is the $| \mathbb { S } | \times d$ matrix with $\mathbf { x } ( s )$ as its rows. From here it is clear that the inner matrix $\mathbf { D } \big ( \mathbf { I } - \gamma \mathbf { P } \big )$ is key to determining the positive definiteness of A.
+
+For a key matrix of this form, positive definiteness is assured if all of its columns sum to a nonnegative number. This was shown by Sutton (1988, p. 27) based on two previously established theorems. One theorem says that any matrix M is positive definite if and only if the symmetric matrix $\mathbf { S } = \mathbf { M } + \mathbf { M } ^ { \top }$ is positive definite (Sutton 1988, appendix). The second theorem says that any symmetric real matrix S is positive definite if all of its diagonal entries are positive and greater than the sum of the absolute values of the corresponding o↵-diagonal entries (Varga 1962, p. 23). For our key matrix, $\mathbf { D } ( \mathbf { I } - \gamma \mathbf { P } )$ , the diagonal entries are positive and the o↵-diagonal entries are negative, so all we have to show is that each row sum plus the corresponding column sum is positive. The row sums are all positive because P is a stochastic matrix and $\gamma < 1$ . Thus it only remains to show that the column sums are nonnegative. Note that the row vector of the column sums of any matrix M can be written as $\mathbf { 1 } ^ { \top } \mathbf { M }$ , where 1 is the column vector with all components equal to 1. Let $\mu$ denote the |S|-vector of the $\mu ( s )$ , where $\pmb { \mu } = \mathbf { P } ^ { \top } \pmb { \mu }$ by virtue of $\mu$ being the stationary distribution. The column sums of our key matrix, then, are:
+
+$$
+\begin{aligned} { \mathbf { 1 } ^ { \top } \mathbf { D } ( \mathbf { I } - \gamma \mathbf { P } ) } & { { } = \mathbf { \mu } ^ { \top } ( \mathbf { I } - \gamma \mathbf { P } ) } \\ { } & { { } = \mathbf { \mu } ^ { \top } - \gamma \mathbf { \mu } ^ { \top } \mathbf { P } } \\ { } & { { } = \mathbf { \mu } ^ { \top } - \gamma \mathbf { \mu } ^ { \top } } \\ { } & { { } = ( 1 - \gamma ) \mathbf { \mu } ^ { \top } , } \\ \end{aligned}
+$$
+
+(because µ is the stationary distribution)
+
+all components of which are positive. Thus, the key matrix and its A matrix are positive definite, and on-policy TD(0) is stable. (Additional conditions and a schedule for reducing ↵ over time are needed to prove convergence with probability one.)
+
+At the TD fixed point, it has also been proven (in the continuing case) that the $\overline { { \mathrm { V E } } }$ is within a bounded expansion of the lowest possible error:
+
+$$
+\overline { { \operatorname { V E } } } ( \mathbf { w } _ { \operatorname { T D } } ) \leq \frac { 1 } { 1 - \gamma } \operatorname* { m i n } _ { \mathbf { w } } \overline { { \operatorname { V E } } } ( \mathbf { w } ) .\tag{9.14}
+$$
+
+That is, the asymptotic error of the TD method is no more than $\frac { 1 } { 1   -   \gamma }$ times the smallest possible error, that attained in the limit by the Monte Carlo method. Because $\gamma$ is often near one, this expansion factor can be quite large, so there is substantial potential loss in asymptotic performance with the TD method. On the other hand, recall that the TD methods are often of vastly reduced variance compared to Monte Carlo methods, and thus faster, as we saw in Chapters 6 and 7. Which method will be best depends on the nature of the approximation and problem, and on how long learning continues.

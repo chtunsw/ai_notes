@@ -1,0 +1,15 @@
+## Chapter 13
+
+## Policy Gradient Methods
+
+In this chapter we consider something new. So far in this book almost all the methods have been action-value methods; they learned the values of actions and then selected actions based on their estimated action values<sup>1</sup>; their policies would not even exist without the action-value estimates. In this chapter we consider methods that instead learn a parameterized policy that can select actions without consulting a value function. A value function may still be used to learn the policy parameter, but is not required for action selection. We use the notation $\pmb { \theta } \in \mathbb { R } ^ { d ^ { \prime } }$ for the policy’s parameter vector. Thus we write $\pi ( a | s , \pmb { \theta } ) = \operatorname* { P r } \{ A _ { t }   =   a \mid S _ { t }   =   s , \pmb { \theta } _ { t }   =   \pmb { \theta } \}$ for the probability that action a is taken at time t given that the environment is in state s at time t with parameter ✓. If a method uses a learned value function as well, then the value function’s weight vector is denoted $\mathbf { w } \in \mathbb { R } ^ { d }$ as usual, as in $\hat { v } ( s , \mathbf { w } )$
+
+In this chapter we consider methods for learning the policy parameter based on the gradient of some scalar performance measure $J ( \pmb { \theta } )$ with respect to the policy parameter. These methods seek to maximize performance, so their updates approximate gradient ascent in J:
+
+$$
+\mathbf { \theta } _ { t + 1 } = \mathbf { \theta } _ { t } + \alpha \widehat { \nabla J ( \mathbf { \theta } _ { t } ) } ,\tag{13.1}
+$$
+
+where $\widehat { \nabla J ( \pmb { \theta } _ { t } ) } \in \mathbb { R } ^ { d }$ is a stochastic estimate whose expectation approximates the gradient of the performance measure with respect to its argument $\theta _ { t }$ . All methods that follow this general schema we call policy gradient methods, whether or not they also learn an approximate value function. Methods that learn approximations to both policy and value functions are often called actor–critic methods, where ‘actor’ is a reference to the learned policy, and ‘critic’ refers to the learned value function, usually a state-value function. First we treat the episodic case, in which performance is defined as the value of the start state under the parameterized policy, before going on to consider the continuing case, in which performance is defined as the average reward rate, as in Section 10.3. In the end, we are able to express the algorithms for both cases in very similar terms.
+
+<small><span class="docvortex-page-footnote" data-block-type="page_footnote" style="color:#6b7280"><sup>1</sup>The lone exception is the gradient bandit algorithms of Section 2.8. In fact, that section goes through many of the same steps, in the single-state bandit case, as we go through here for full MDPs. Reviewing that section would be good preparation for fully understanding this chapter.</span></small>
