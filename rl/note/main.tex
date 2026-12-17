@@ -2091,7 +2091,7 @@ This graph shows the steps involved in one decision, with each node showing the 
 
 If white loses the simulation, all nodes along the selection incremented their simulation count (the denominator), but among them only the black nodes were credited with wins (the numerator). If instead white wins, all nodes along the selection would still increment their simulation count, but among them only the white nodes would be credited with wins. In games where draws are possible, a draw causes the numerator for both black and white to be incremented by 0.5 and the denominator by 1. This ensures that during selection, each player's choices expand towards the most promising moves for that player, which mirrors the goal of each player to maximize the value of their move.
 
-Rounds of search are repeated as long as the time allotted to a move remains. Then the move with the most simulations made (i.e. the highest denominator) is chosen as the final answer.
+Rounds of search are repeated as long as the time allotted to a move remains. Then (under the UCT selection strategy) the move with the most simulations made (i.e. the highest denominator) is chosen as the final answer. Because the exploration bonus $c \sqrt{\frac{ln N_{i}}{n_i}} \rightarrow 0$ as the number of simulations $n_i$ for a node increases, and the win rate $\frac{w_{i}}{n_{i}}$ eventually dominates the selection of child nodes.
 
 DeepMind's AlphaZero replaces the simulation step with an evaluation based on a neural network.
 
