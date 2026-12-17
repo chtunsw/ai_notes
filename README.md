@@ -2,7 +2,7 @@
 
 ## Description
 
-This repository contains notes on Machine Learning, Deep Learning, and Reinforcement Learning topics. Mainly based on Andrew Ng's courses on Coursera. Written in Latex.
+This repository contains notes on Machine Learning, Deep Learning, and Reinforcement Learning topics. Written in Latex.
 
 ## Resources
 
